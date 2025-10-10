@@ -3,6 +3,7 @@ import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import ReactQueryProvider from "@/components/providers/ReactQueryProvider";
 import Header from "@/components/common/Header";
+import ToastifyProvider from "@/components/providers/ToastifyProvider";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -19,12 +20,14 @@ export default function RootLayout({ children }) {
   return (
     <ClerkProvider>
       <ReactQueryProvider>
-        <html lang="en">
-          <body className={`${poppins.className} antialiased bg-gray-50`}>
-            <Header />
-            {children}
-          </body>
-        </html>
+        <ToastifyProvider>
+          <html lang="en">
+            <body className={`${poppins.className} antialiased bg-gray-50`}>
+              <Header />
+              {children}
+            </body>
+          </html>
+        </ToastifyProvider>
       </ReactQueryProvider>
     </ClerkProvider>
   );
